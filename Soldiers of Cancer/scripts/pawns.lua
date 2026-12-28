@@ -1,10 +1,3 @@
-local pathScripts = mod_loader.mods[modApi.currentMod].scriptPath
-
-local path = mod_loader.mods[modApi.currentMod].resourcePath
-
-
---Shield Mech
-
 TBC_MidMech = Pawn:new {
 	Class = "Brute",
 	Name = "Midpoint Mech",
@@ -20,10 +13,6 @@ TBC_MidMech = Pawn:new {
 	Massive = true,
 }
 
-
---Blocker Mech
-
-
 TBC_BurstMech = Pawn:new {
 	Class = "Science",
 	Health = 3,
@@ -38,8 +27,6 @@ TBC_BurstMech = Pawn:new {
 	Massive = true,
 }
 
---Obliterator Mech
-
 TBC_DualArtMech = Pawn:new {
 	Class = "Ranged",
 	Health = 2,
@@ -53,10 +40,3 @@ TBC_DualArtMech = Pawn:new {
 	ImpactMaterial = IMPACT_METAL,
 	Massive = true,
 }
-
-
-local function EVENT_onModsLoaded()
-	modApi:addPostLoadGameHook(HOOK_postLoadGameHook)
-end
-
-modApi.events.onModsLoaded:subscribe(EVENT_onModsLoaded)
