@@ -1,10 +1,4 @@
--- this line just gets the file path for your mod, so you can find all your files easily.
-local path = mod_loader.mods[modApi.currentMod].resourcePath
 
-
--- functions
-
----
 TBC_DualArt = ArtilleryDefault:new{
 	Class = "Ranged",
 	Icon = "weapons/ranged_dual.png",
@@ -23,12 +17,11 @@ TBC_DualArt = ArtilleryDefault:new{
 	Upgrades = 2,
 	UpgradeCost = {2,2},
 	TipImage = {
-		Unit = Point(2,3),
-		Target = Point(2,1),
-		Building = Point(2,0),
-		Building2 = Point(2,1),
-		Enemy = Point(3,1),
-		Enemy2 = Point(0,1)
+		Unit = Point(2,4),
+		Target = Point(2,2),
+		Building = Point(0,2),
+		Enemy = Point(2,2),
+		Enemy2 = Point(4,2)
 	},
 }
 					
@@ -93,10 +86,11 @@ TBC_Starburst = Skill:new{
 		ImpactSound = "/impact/generic/explosion",
 	TipImage = {
 		Unit = Point(2,2),
+		Enemy = Point(3,3),
 		Target = Point(2,1),
-		Friendly = Point(2,3),
-		Friendly2 = Point(3,2),
-		Building = Point(2,1)
+		Friendly = Point(1,3),
+		Friendly2 = Point(1,1),
+		Building = Point(3,1)
 	}
 }
 		
@@ -146,11 +140,27 @@ TBC_Starburst_A = TBC_Starburst:new{
 TBC_Starburst_B = TBC_Starburst:new{
 		Range = true,
 		UpgradeDescription = "Increases range by 1.",
+	TipImage = {
+		Unit = Point(2,3),
+		Enemy = Point(4,5),
+		Target = Point(2,1),
+		Friendly = Point(0,5),
+		Friendly2 = Point(0,1),
+		Building = Point(4,1)
+	}
 }
 
 TBC_Starburst_AB = TBC_Starburst:new{
 		Range = true,
 		Damage = 2,
+	TipImage = {
+		Unit = Point(2,3),
+		Enemy = Point(4,5),
+		Target = Point(2,1),
+		Friendly = Point(0,5),
+		Friendly2 = Point(0,1),
+		Building = Point(4,1)
+	}
 }
 
 
@@ -178,11 +188,10 @@ TBC_Midpoint = Skill:new{
 	BombSound = "/impact/generic/explosion",
 	ZoneTargeting = ZONE_DIR,
 	TipImage = {
-		Unit = Point(2,3),
+		Unit = Point(1,3),
 		Enemy = Point(2,2),
-		Enemy2 = Point(3,3),
-		Target = Point(2,2),
-		Building = Point(2,0)
+		Target = Point(3,1),
+		Enemy2 = Point(2,1),
 	}
 }
 function TBC_Midpoint:GetTargetArea(point)
@@ -243,6 +252,12 @@ Weapon_Texts.TBC_Midpoint_Upgrade2 = "+1 Damage"
 TBC_Midpoint_A = TBC_Midpoint:new{
 		UpgradeDescription = "No longer damages grid buildings.",
 		Buildings = false,
+	TipImage = {
+		Unit = Point(1,3),
+		Building = Point(2,2),
+		Target = Point(3,1),
+		Enemy = Point(2,1),
+	}
 }
 
 TBC_Midpoint_B = TBC_Midpoint:new{
@@ -253,4 +268,10 @@ TBC_Midpoint_B = TBC_Midpoint:new{
 TBC_Midpoint_AB = TBC_Midpoint:new{
 		Damage = 2,
 		Buildings = false,
+	TipImage = {
+		Unit = Point(1,3),
+		Building = Point(2,2),
+		Target = Point(3,1),
+		Enemy = Point(2,1),
+	}
 }
